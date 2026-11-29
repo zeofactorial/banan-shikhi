@@ -174,6 +174,42 @@ body{background:radial-gradient(110% 55% at 100% 0%,var(--blob1),transparent 62%
 #nbadge{position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;border-radius:9px;background:#D92D20;color:#fff;font-size:11px;font-weight:700;display:none;align-items:center;justify-content:center;padding:0 4px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
 #nbadge.on{display:flex}
 #notiflist .row-btn{background:var(--line);border-radius:14px;margin-bottom:8px}
+
+/* ===== Home redesign (Bangla Booster) ===== */
+#home{background:linear-gradient(180deg,color-mix(in srgb,var(--p) 11%,var(--bg)),var(--bg) 46%)}
+.hero{position:relative;display:flex;align-items:center;gap:4px;padding:18px 10px 18px 18px;border-radius:26px;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--p) 17%,var(--card)),color-mix(in srgb,var(--p) 6%,var(--card)));box-shadow:0 2px 0 var(--hi,rgba(255,255,255,.6)) inset,0 10px 24px var(--shadow);animation:up .45s ease backwards}
+.hero .hl{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.hero .pill{display:inline-flex;align-items:center;gap:6px;background:#0F766E;color:#fff;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.hero .pill svg{width:16px;height:16px}
+.hero h2{margin:2px 0 0;font-size:22px;line-height:1.35;font-weight:800;color:color-mix(in srgb,var(--p) 40%,var(--ink))}
+.hero h2 mark{display:inline-block;background:#FDE047;color:#0B3B36;border-radius:12px;padding:0 12px;margin-top:4px;transform:rotate(-1.5deg)}
+.hero .art{flex:none;width:128px;animation:bob 5s ease-in-out infinite;filter:drop-shadow(0 8px 6px rgba(11,74,68,.25))}
+.prep{display:block;width:100%;text-align:left;border:0;border-radius:22px;padding:14px 16px 14px;display:flex;align-items:center;gap:14px}
+.prep .pi{flex:none;color:var(--p)}
+.prep .pi svg{width:38px;height:38px}
+.prep .pm{flex:1;min-width:0}
+.prep .pt{display:flex;justify-content:space-between;align-items:baseline;font-size:15.5px;font-weight:700}
+.prep .pt b{font-size:16px}
+.prep .tr{height:10px;border-radius:6px;background:var(--line);margin-top:9px;overflow:hidden}
+.prep .tr i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#34D399,var(--p));transition:width .4s}
+.prep .ch{flex:none;font-size:24px;color:var(--mut);line-height:1}
+.qcard{position:relative;display:flex;align-items:center;gap:4px;border-radius:24px;padding:16px 8px 22px 18px;overflow:hidden;min-height:128px;background:linear-gradient(135deg,color-mix(in srgb,#34D399 18%,var(--card)),color-mix(in srgb,#FDE68A 14%,var(--card)));box-shadow:0 8px 20px var(--shadow)}
+.qcard .qm{position:absolute;left:14px;top:2px;font-family:Georgia,serif;font-size:54px;line-height:1;font-weight:700;color:var(--p);opacity:.9}
+.qcard .qb{flex:1;min-width:0;padding-top:20px;z-index:1}
+.qcard #hq{font-size:17.5px;font-weight:800;line-height:1.55;color:var(--ink);transition:opacity .35s,transform .35s}
+.qcard #hq.out{opacity:0;transform:translateY(6px)}
+.qcard .ul{display:block;width:96px;height:4px;border-radius:3px;background:#F5C518;margin-top:8px;transform:rotate(-1.5deg)}
+.qcard .qart{flex:none;width:132px;align-self:flex-end}
+.qcard .dots{position:absolute;left:18px;bottom:8px;display:flex;gap:5px}
+.qcard .dots i{width:6px;height:6px;border-radius:50%;background:var(--p);opacity:.25;transition:opacity .3s,width .3s}
+.qcard .dots i.on{opacity:.9;width:16px;border-radius:4px}
+#decks.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.topc{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;border:0;border-radius:22px;padding:14px 6px 12px}
+.topc .cv{position:absolute;right:9px;top:8px;font-size:18px;color:var(--mut);line-height:1}
+.topc .sqico{width:62px;height:62px;border-radius:20px}
+.topc .sqico svg{width:32px;height:32px}
+.topc .tt{font-size:14.5px;font-weight:800;line-height:1.3}
+.topc .cn{font-size:11.5px;font-weight:700;border-radius:999px;padding:5px 9px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -183,15 +219,17 @@ body{background:radial-gradient(110% 55% at 100% 0%,var(--blob1),transparent 62%
   <div class="pad" style="padding-top:calc(22px + env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:center;gap:10px">
     <div style="display:flex;align-items:center;gap:12px;min-width:0">
       <div id="logoico" class="logo3d"></div>
-      <div style="min-width:0"><div style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:21px;font-weight:800;line-height:1.2;letter-spacing:-.2px;white-space:nowrap">Bangla Booster</div><div style="font-size:13px;color:var(--mut);line-height:1.35;margin-top:2px">এইচএসসি বাংলা ২য় পত্র: ব্যাকরণ প্রস্তুতি</div></div>
+      <div style="min-width:0"><div style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:21px;font-weight:800;line-height:1.2;letter-spacing:-.2px;white-space:nowrap">Bangla Booster</div><div style="font-size:13px;color:var(--mut);line-height:1.35;margin-top:2px">HSC বাংলা ২য় পত্র</div></div>
     </div>
     <button class="hdrbtn" id="bellbtn" style="position:relative"><span id="nbadge"></span></button>
   </div>
   <div class="pad" style="padding-top:16px;display:flex;flex-direction:column;gap:14px;overflow:auto">
-    <div class="card banner" id="quoteCard"><div class="bl"><span id="streak"></span><div id="quoteTxt"></div></div><div class="art" id="bannerart"></div></div>
-    <button class="row-btn" id="contbtn" style="display:none;background:var(--card);border-radius:16px;margin-bottom:4px;box-shadow:0 2px 10px var(--shadow)">▶ চালিয়ে যাও</button>
-    <div class="sec">অনুশীলন</div>
-    <div id="decks" style="display:flex;flex-direction:column;gap:12px"></div>
+    <div class="hero"><div class="hl"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c3 2.4 9 2.4 12 0v-4.5"/></svg>HSC বাংলা ২য় পত্র</span><h2>ব্যাকরণ অংশের<br><mark>বোর্ড প্রশ্ন</mark></h2></div><div class="art"><svg viewBox="0 0 150 130" width="128"><ellipse cx="75" cy="120" rx="58" ry="7" fill="#0F766E" opacity=".18"/><path d="M14 92l62-16 60 16v14l-60 14-62-14z" fill="#0F9D7A"/><path d="M14 92l62 14 60-14v8l-60 14-62-14z" fill="#0B6B57"/><path d="M20 94l56 12 54-12" stroke="#E7F6EE" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M28 70l58-14 50 14v14l-50 14-58-14z" fill="#FBBF24"/><path d="M28 84l58 14 50-14v-6L86 92 28 78z" fill="#FDE68A"/><path d="M30 62l50-36 56 18-6 34-52 20z" fill="#0F766E"/><path d="M30 62l56 18 50-16v10l-50 18-56-18z" fill="#F4ECD0"/><path d="M36 69l50 15 46-14" stroke="#D8CFA8" stroke-width="2" fill="none"/><text x="78" y="46" font-family="NotoBn" font-size="13" font-weight="800" fill="#fff" text-anchor="middle" transform="rotate(-16 78 46)">বাংলা</text><text x="84" y="62" font-family="NotoBn" font-size="13" font-weight="800" fill="#fff" text-anchor="middle" transform="rotate(-16 84 62)">২য় পত্র</text><path d="M22 28l8 6M16 40l9 1M28 16l4 9" stroke="#FBBF24" stroke-width="3" stroke-linecap="round"/></svg></div></div>
+    <button class="card prep" id="prepbar"></button>
+    <div class="qcard" id="qcard"><span class="qm">“</span><div class="qb"><div id="hq"></div><i class="ul"></i></div><svg class="qart" viewBox="0 0 150 104"><circle cx="74" cy="46" r="22" fill="#FBBF24"/><circle cx="74" cy="46" r="30" fill="#FDE68A" opacity=".45"/><path d="M40 62c8-10 22-10 28-2 6-8 22-8 30 2z" fill="#fff" opacity=".7"/><path d="M60 10l-4-6M74 6V0M88 10l4-6" stroke="#F5B400" stroke-width="3" stroke-linecap="round"/><path d="M38 104c0-20 8-36 24-42 8 5 16 5 24 0 16 6 22 22 22 42z" fill="#157A65"/><path d="M52 66c4 8 20 8 24 0" stroke="#0F5C4D" stroke-width="3" fill="none"/><circle cx="64" cy="40" r="13" fill="#0F5C4D"/><path d="M52 38c2-12 20-14 25-3-6-3-16-3-25 3z" fill="#0B3B36"/><rect x="104" y="64" width="10" height="26" rx="2" fill="#2FA37F"/><rect x="117" y="50" width="10" height="40" rx="2" fill="#2FA37F"/><rect x="130" y="34" width="10" height="56" rx="2" fill="#0F8C6C"/><path d="M104 52l14-14 8 7 20-24" stroke="#0F8C6C" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M136 26h8v8" stroke="#0F8C6C" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 96c2-18 10-28 20-30-1 16-8 26-20 30zM18 100c0-10 6-18 14-20" fill="#34D399" opacity=".7"/></svg><div class="dots" id="hqdots"></div></div>
+    <button class="row-btn" id="contbtn" style="display:none;background:var(--card);border-radius:16px;box-shadow:0 2px 10px var(--shadow)">▶ চালিয়ে যাও</button>
+    <div class="sec">শেখার বিষয়</div>
+    <div id="decks" class="g3"></div>
   </div>
   <div class="tabs"><button class="tb on" id="tabhome"></button><button class="tb" id="tabtarget"></button><button class="tb" id="tabset"></button></div>
 </section>
@@ -368,22 +406,34 @@ var META={sp:{t:"শুদ্ধ বানান লেখো",s:"ভুল ব�
 var QUOTES=["ভালোভাবে প্রস্তুতি নাও, সাফল্য তোমার হবেই!","প্রতিদিনের একটু চেষ্টাই পরীক্ষার দিনে কাজে লাগে।","আজকের ১০ মিনিট অনুশীলন কালকের ভুল কমাবে।","ভুল থেকেই শেখা হয়, ভয় না পেয়ে চেষ্টা করো।","ধারাবাহিকতাই সবচেয়ে বড় প্রস্তুতি।","একটু একটু করেই বড় প্রস্তুতি হয়।"];
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 function remaining(k){var d=DECKS[k],cy=d.D.cy||1,r=0;for(var i=0;i<d.W.length;i++){var s=d.D.s[i];if(!s||s.c!==cy||s.b===0)r++}return r||d.W.length}
+var TCOL={sp:"#0F766E",pr:"#234E79",pc:"#B4472B"},TBG={sp:"#E3F4EF",pr:"#E6EEF8",pc:"#FBE9E3"},TNM={sp:"শুদ্ধ বানান",pr:"বাংলা পরিভাষা",pc:"শুদ্ধ উচ্চারণ"};
 function homeList(){
   var h="";
   ["sp","pr","pc"].forEach(function(k){
     var d=DECKS[k],n=d.W.length;if(!n)return;
-    var m=META[k],cy=d.D.cy||1,seen=0;
-    for(var i=0;i<n;i++){var s=d.D.s[i];if(s&&s.c===cy)seen++}
-    var pct=Math.max(2,Math.round(seen/n*100));
-    h+='<button class="card" data-k="'+k+'" style="text-align:left;border:0;display:flex;align-items:center;gap:14px;width:100%">'
-     +'<div class="sqico" style="background:'+m.c+'">'+ic(m.i)+'</div>'
-     +'<div style="flex:1;min-width:0"><div style="font-size:17px;font-weight:700">'+m.t+'</div>'
-     +'<div style="font-size:13px;color:var(--mut);margin-top:2px">'+bn(seen)+' / '+bn(n)+' শেখা হয়েছে</div>'
-     +'<div class="bar" style="height:7px;margin-top:8px"><i style="width:'+pct+'%;background:'+m.c+'"></i></div></div>'
-     +'<div style="font-size:22px;color:var(--mut)">›</div></button>';
+    h+='<button class="card topc" data-k="'+k+'"><span class="cv">›</span>'
+     +'<div class="sqico" style="background:'+TCOL[k]+'">'+ic(META[k].i)+'</div>'
+     +'<div class="tt">'+TNM[k]+'</div>'
+     +'<div class="cn" style="background:'+TBG[k]+';color:'+TCOL[k]+'">'+bn(n)+'টি শব্দ</div></button>';
   });
   $("decks").innerHTML=h;
 }
+function todayCnt(){try{var o=JSON.parse(localStorage.getItem("bb_today"));if(o&&o.d===day(new Date()))return o.n||0}catch(e){}return 0}
+function bumpToday(){var n=todayCnt()+1;try{localStorage.setItem("bb_today",JSON.stringify({d:day(new Date()),n:n}))}catch(e){}}
+function homeProg(){
+  var g=DECKS.sp.D.n||10,c=Math.min(todayCnt(),g);
+  $("prepbar").innerHTML='<span class="pi">'+ic("target")+'</span><div class="pm"><div class="pt"><span>আজকের প্রস্তুতি</span><b>'+bn(c)+' / '+bn(g)+'</b></div><div class="tr"><i style="width:'+Math.round(c/g*100)+'%"></i></div></div><span class="ch">›</span>';
+}
+$("prepbar").onclick=function(){$("tabtarget").click()};
+var HQ=["শুরু করাটাই অগ্রগতির প্রথম ধাপ।","নিজেকে অন্যের সঙ্গে নয়, গতকালের নিজের সঙ্গে তুলনা করো।"],hqi=0;
+function showQuote(i,instant){
+  hqi=i%HQ.length;var el=$("hq");
+  function set(){el.textContent=HQ[hqi];el.classList.remove("out");var dd=$("hqdots").children;for(var j=0;j<dd.length;j++)dd[j].classList.toggle("on",j===hqi)}
+  if(!$("hqdots").children.length)$("hqdots").innerHTML=HQ.map(function(){return "<i></i>"}).join("");
+  if(instant){set();return}
+  el.classList.add("out");setTimeout(set,350);
+}
+setInterval(function(){if(cur==="home"&&!document.hidden)showQuote(hqi+1)},6000);
 var curTopic=null;
 function renderTopic(k){
   curTopic=k;setDeck(k);
@@ -424,8 +474,7 @@ function home(){
   homeList();notifRefresh();latestBanner();
   var t=new Date(),y=new Date(Date.now()-864e5),st=DECKS.sp.D.st,n=st.n;
   if(st.last!==day(t)&&st.last!==day(y))n=0;
-  $("streak").textContent="Day "+bn(n+1);
-  $("quoteTxt").textContent=QUOTES[t.getDate()%QUOTES.length];
+  homeProg();showQuote(hqi,true);
   show("home");
 }
 $("decks").onclick=function(e){var b=e.target.closest("button[data-k]");if(!b)return;renderTopic(b.dataset.k);show("topic")};
@@ -447,7 +496,7 @@ function applyTheme(){var t="system";try{t=localStorage.getItem("theme")||"syste
   if(t==="system")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",t);
   return t;
 }
-var LOGO_SVG='<svg width="60" height="60" viewBox="0 0 64 64"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#0F766E"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDE68A"/><stop offset="1" stop-color="#F59E0B"/></linearGradient></defs><path d="M32 18c-5-4-14-5-24-3v33c10-2 19-1 24 3z" fill="url(#lgA)"/><path d="M32 18c5-4 14-5 24-3v33c-10-2-19-1-24 3z" fill="url(#lgB)"/><path d="M32 18v33" stroke="#0B4A44" stroke-width="2.6" stroke-linecap="round"/><path d="M8 51c10-2 19-1 24 3 5-4 14-5 24-3" fill="none" stroke="#0B4A44" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/></svg>',ART_SVG='<svg viewBox="0 0 120 104" width="118"><ellipse cx="60" cy="96" rx="50" ry="6" fill="#0F766E" opacity=".2"/><rect x="12" y="68" width="96" height="25" rx="7" fill="#F59E0B"/><rect x="12" y="68" width="96" height="9" rx="5" fill="#FCD34D"/><rect x="20" y="44" width="82" height="25" rx="7" fill="#0F766E"/><rect x="20" y="44" width="82" height="9" rx="5" fill="#2DD4BF"/><rect x="29" y="22" width="68" height="23" rx="7" fill="#134E4A"/><rect x="29" y="22" width="68" height="8" rx="4" fill="#2F8F86"/><path d="M68 22C75 8 90 2 106 4c-2 15-13 23-28 23z" fill="#5EEAD4"/><path d="M72 22C82 15 92 10 103 6" stroke="#0F766E" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M16 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FBBF24"/></svg>',FOOT_SVG='<svg width="170" height="104" viewBox="0 0 170 104"><ellipse cx="85" cy="97" rx="60" ry="6" fill="#0F766E" opacity=".16"/><path d="M14 40v44c24-6 50-5 71 5 21-10 47-11 71-5V40z" fill="#115E59"/><path d="M85 34C66 24 40 24 20 32v50c22-7 46-6 65 4z" fill="#fff" stroke="#0F766E" stroke-width="2.5" stroke-linejoin="round"/><path d="M85 34c19-10 45-10 65-2v50c-22-7-46-6-65 4z" fill="#F3FBF8" stroke="#0F766E" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 46c14-3 30-2 44 3M32 58c14-3 30-2 44 3M32 70c10-2 22-2 32 1M94 49c14-5 30-6 44-3M94 61c14-5 30-6 44-3" stroke="#B7D8CF" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M8 66c-4-14 4-26 16-28-1 14-6 24-16 28z" fill="#6EE7B7"/><path d="M162 62c4-14-4-26-16-28 1 14 6 24 16 28z" fill="#34D399"/><path d="M85 8l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#FBBF24"/><path d="M130 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FCD34D"/></svg>';$("logoico").innerHTML=LOGO_SVG;$("bannerart").innerHTML=ART_SVG;$("setback").innerHTML=ic("back");$("setgear").innerHTML=ic("gear");$("close").style.background="";$("bellbtn").innerHTML=ic("bell")+'<span id="nbadge"></span>';
+var LOGO_SVG='<svg width="60" height="60" viewBox="0 0 64 64"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#0F766E"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDE68A"/><stop offset="1" stop-color="#F59E0B"/></linearGradient></defs><path d="M32 18c-5-4-14-5-24-3v33c10-2 19-1 24 3z" fill="url(#lgA)"/><path d="M32 18c5-4 14-5 24-3v33c-10-2-19-1-24 3z" fill="url(#lgB)"/><path d="M32 18v33" stroke="#0B4A44" stroke-width="2.6" stroke-linecap="round"/><path d="M8 51c10-2 19-1 24 3 5-4 14-5 24-3" fill="none" stroke="#0B4A44" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/></svg>',ART_SVG='<svg viewBox="0 0 120 104" width="118"><ellipse cx="60" cy="96" rx="50" ry="6" fill="#0F766E" opacity=".2"/><rect x="12" y="68" width="96" height="25" rx="7" fill="#F59E0B"/><rect x="12" y="68" width="96" height="9" rx="5" fill="#FCD34D"/><rect x="20" y="44" width="82" height="25" rx="7" fill="#0F766E"/><rect x="20" y="44" width="82" height="9" rx="5" fill="#2DD4BF"/><rect x="29" y="22" width="68" height="23" rx="7" fill="#134E4A"/><rect x="29" y="22" width="68" height="8" rx="4" fill="#2F8F86"/><path d="M68 22C75 8 90 2 106 4c-2 15-13 23-28 23z" fill="#5EEAD4"/><path d="M72 22C82 15 92 10 103 6" stroke="#0F766E" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M16 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FBBF24"/></svg>',FOOT_SVG='<svg width="170" height="104" viewBox="0 0 170 104"><ellipse cx="85" cy="97" rx="60" ry="6" fill="#0F766E" opacity=".16"/><path d="M14 40v44c24-6 50-5 71 5 21-10 47-11 71-5V40z" fill="#115E59"/><path d="M85 34C66 24 40 24 20 32v50c22-7 46-6 65 4z" fill="#fff" stroke="#0F766E" stroke-width="2.5" stroke-linejoin="round"/><path d="M85 34c19-10 45-10 65-2v50c-22-7-46-6-65 4z" fill="#F3FBF8" stroke="#0F766E" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 46c14-3 30-2 44 3M32 58c14-3 30-2 44 3M32 70c10-2 22-2 32 1M94 49c14-5 30-6 44-3M94 61c14-5 30-6 44-3" stroke="#B7D8CF" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M8 66c-4-14 4-26 16-28-1 14-6 24-16 28z" fill="#6EE7B7"/><path d="M162 62c4-14-4-26-16-28 1 14 6 24 16 28z" fill="#34D399"/><path d="M85 8l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#FBBF24"/><path d="M130 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FCD34D"/></svg>';$("logoico").innerHTML=LOGO_SVG;$("setback").innerHTML=ic("back");$("setgear").innerHTML=ic("gear");$("close").style.background="";$("bellbtn").innerHTML=ic("bell")+'<span id="nbadge"></span>';
 function pending(){
   var out=[];
   ["sp","pr","pc"].forEach(function(k){var d=DECKS[k].D,s=d.sess;if(s&&s.Q&&s.qi<s.Q.length)out.push({k:k,t:s.t||0,qi:s.qi,n:s.Q.length})});
@@ -636,7 +685,7 @@ function check(){
     fb.className="no show";
     fb.innerHTML='<div style="font-size:20px;font-weight:700">'+(same?"এটা তো প্রশ্নের ভুল বানানটাই, শুদ্ধ করে লিখতে হবে":"আবার দেখে নাও")+'</div><div style="font-size:14px;margin-top:8px;opacity:.85">তুমি লিখেছ</div><div class="bn" style="font-size:26px;color:var(--bad)">'+getAns().replace(/</g,"&lt;")+'</div><div style="font-size:14px;margin-top:8px;opacity:.85">'+lbl+'</div><div class="bn" style="font-size:36px;margin-bottom:6px">'+right+'</div>'+xs+(w.n?'<div style="font-size:15px;background:#fff;border-radius:14px;padding:10px 14px;margin:6px 0 12px">'+w.n+'</div>':'<div style="height:10px"></div>')+'<div style="display:flex;gap:12px"><button class="btn" id="rtw" style="background:#fff;color:var(--bad);flex:1">আবার চেষ্টা</button><button class="btn" id="nx" style="background:#B42318;flex:1">পরের শব্দ</button></div>';
   }
-  s.seen=1;s.c=D.cy||1;D.s[id]=s;save();
+  s.seen=1;s.c=D.cy||1;D.s[id]=s;bumpToday();save();
   $("nx").onclick=next;if($("rtw"))$("rtw").onclick=render;
   $("check").textContent="পরের শব্দ";
 }
@@ -644,7 +693,7 @@ function recordFlash(ok){
   var id=Q[qi],s=D.s[id]||{b:0},first=!(id in firstTry);
   if(first)firstTry[id]=ok;
   if(ok){if(first)s.b=Math.min(4,(s.b||0)+1)}else{s.b=0;if(wrongList.indexOf(id)<0)wrongList.push(id)}
-  s.seen=1;s.c=D.cy||1;D[ "s"][id]=s;save();next();
+  s.seen=1;s.c=D.cy||1;D[ "s"][id]=s;bumpToday();save();next();
 }
 $("reveal").onclick=function(){var w=W[Q[qi]];$("flashtxt").textContent=dk==="sp"?w.a.join(" / "):(w.d||w.a[0]);$("flashnote").textContent=w.n||"";$("flashans").style.display="block";$("reveal").style.display="none";$("rate").style.display="flex"};
 $("fok").onclick=function(){recordFlash(true)};
