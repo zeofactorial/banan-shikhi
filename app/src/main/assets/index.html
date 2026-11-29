@@ -59,9 +59,9 @@ html,body{color:var(--ink)}
 .k.cj{flex:1;flex-direction:column;font-size:19px;line-height:1;background:var(--line)}
 .k.cj small{font-size:9px;color:#6B7280;margin-top:3px;font-family:NotoBn,sans-serif}
 .k.q{flex:1}
-#help,#about{position:fixed;inset:0;background:rgba(17,24,39,.55);display:none;z-index:30;align-items:center;justify-content:center;padding:18px}
-#help.on,#about.on{display:flex}
-#help .box,#about .box{background:var(--card);color:var(--ink);border-radius:20px;padding:20px;max-width:420px;max-height:84%;overflow:auto;font-size:15px;line-height:1.7}
+#help,#about,#notif{position:fixed;inset:0;background:rgba(17,24,39,.55);display:none;z-index:30;align-items:center;justify-content:center;padding:18px}
+#help.on,#about.on,#notif.on{display:flex}
+#help .box,#about .box,#notif .box{background:var(--card);color:var(--ink);border-radius:20px;padding:20px;max-width:420px;max-height:84%;overflow:auto;font-size:15px;line-height:1.7}
 #help b{font-family:sans-serif;color:var(--p)}
 #entog.on{background:var(--p);color:#fff}
 .kr{display:flex;gap:4px;margin-bottom:8px;justify-content:center}
@@ -161,7 +161,7 @@ body{background:radial-gradient(110% 55% at 100% 0%,var(--blob1),transparent 62%
 #fb{border-radius:30px 30px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.18)}
 .chip{box-shadow:0 2px 0 rgba(0,0,0,.08)}
 #score{text-shadow:0 4px 0 rgba(15,118,110,.18);animation:pop .5s ease}
-#help .box,#about .box{border-radius:26px;box-shadow:0 8px 0 rgba(0,0,0,.2)}
+#help .box,#about .box,#notif .box{border-radius:26px;box-shadow:0 8px 0 rgba(0,0,0,.2)}
 #skip{border:0;border-radius:999px;padding:8px 14px;background:var(--card);color:var(--mut);font-weight:700;font-size:13px;box-shadow:0 3px 0 var(--edge);flex:none}
 #skip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--edge)}
 #srch{width:100%;height:48px;border:2px solid var(--line);border-radius:16px;padding:0 16px;font-size:17px;font-family:inherit;background:var(--bg);color:var(--ink);box-shadow:inset 0 3px 5px rgba(0,0,0,.06);outline:none}
@@ -171,6 +171,9 @@ body{background:radial-gradient(110% 55% at 100% 0%,var(--blob1),transparent 62%
 .sr .l{font-size:19px}.sr .r{font-size:19px;color:var(--ok);text-align:right}
 .sr small{display:block;font-size:12px;color:var(--mut)}
 #copyright{opacity:.75}
+#nbadge{position:absolute;top:-2px;right:-2px;min-width:18px;height:18px;border-radius:9px;background:#D92D20;color:#fff;font-size:11px;font-weight:700;display:none;align-items:center;justify-content:center;padding:0 4px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+#nbadge.on{display:flex}
+#notiflist .row-btn{background:var(--line);border-radius:14px;margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -182,14 +185,15 @@ body{background:radial-gradient(110% 55% at 100% 0%,var(--blob1),transparent 62%
       <div id="logoico" class="logo3d"></div>
       <div style="min-width:0"><div style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:21px;font-weight:800;line-height:1.2;letter-spacing:-.2px;white-space:nowrap">Bangla Booster</div><div style="font-size:13px;color:var(--mut);line-height:1.35;margin-top:2px">এইচএসসি বাংলা ২য় পত্র: ব্যাকরণ প্রস্তুতি</div></div>
     </div>
-    <button class="hdrbtn" id="bellbtn"></button>
+    <button class="hdrbtn" id="bellbtn" style="position:relative"><span id="nbadge"></span></button>
   </div>
   <div class="pad" style="padding-top:16px;display:flex;flex-direction:column;gap:14px;overflow:auto">
     <div class="card banner" id="quoteCard"><div class="bl"><span id="streak"></span><div id="quoteTxt"></div></div><div class="art" id="bannerart"></div></div>
+    <button class="row-btn" id="contbtn" style="display:none;background:var(--card);border-radius:16px;margin-bottom:4px;box-shadow:0 2px 10px var(--shadow)">▶ চালিয়ে যাও</button>
     <div class="sec">অনুশীলন</div>
     <div id="decks" style="display:flex;flex-direction:column;gap:12px"></div>
   </div>
-  <div class="tabs"><button class="tb on" id="tabhome"></button><button class="tb" id="tabset"></button></div>
+  <div class="tabs"><button class="tb on" id="tabhome"></button><button class="tb" id="tabtarget"></button><button class="tb" id="tabset"></button></div>
 </section>
 
 <section class="scr" id="topic">
@@ -224,9 +228,14 @@ body{background:radial-gradient(110% 55% at 100% 0%,var(--blob1),transparent 62%
       <div id="copyright" style="text-align:center;font-size:12px;color:var(--mut);padding:6px 0 4px">© 2026 Jonayed. All rights reserved. · v1.0</div>
     <div style="text-align:center;color:var(--mut);font-size:13px">Bangla Booster</div>
   </div>
-  <div class="tabs"><button class="tb" id="tabhome2"></button><button class="tb on" id="tabset2"></button></div>
+  <div class="tabs"><button class="tb" id="tabhome2"></button><button class="tb" id="tabtarget2"></button><button class="tb on" id="tabset2"></button></div>
 </section>
 
+<div id="notif"><div class="box" style="text-align:left">
+  <div style="font-size:18px;font-weight:700;margin-bottom:10px">চলমান অনুশীলন</div>
+  <div id="notiflist"></div>
+  <button class="btn" id="notifclose" style="margin-top:6px;height:46px;font-size:16px">বন্ধ করো</button>
+</div></div>
 <div id="about"><div class="box" style="text-align:left">
   <div style="font-size:20px;font-weight:700;margin-bottom:4px">Bangla Booster</div>
   <div style="font-size:13px;color:var(--mut);margin-bottom:14px">Version 1.0</div>
@@ -241,6 +250,15 @@ body{background:radial-gradient(110% 55% at 100% 0%,var(--blob1),transparent 62%
   <button class="btn" id="aboutclose" style="margin-top:18px;height:46px;font-size:16px">Close</button>
 </div></div>
 <!-- Ownership: Jonayed, 2026-11-28, Bangla Booster (do not remove) -->
+<section class="scr" id="target">
+  <div class="pad" style="padding-top:calc(20px + env(safe-area-inset-top))">
+    <div style="font-size:22px;font-weight:700">টার্গেট প্ল্যান</div>
+    <div style="font-size:14px;color:var(--mut);margin-top:4px">কত দিনে কোর্সটা শেষ করতে চাও, ঠিক করো</div>
+  </div>
+  <div class="pad" style="display:flex;flex-direction:column;gap:14px;overflow:auto" id="targetlist"></div>
+  <div class="tabs"><button class="tb" id="tabhome3"></button><button class="tb on" id="tabtarget3"></button><button class="tb" id="tabset3"></button></div>
+</section>
+
 <section class="scr" id="quiz">
   <div class="pad" style="padding-top:calc(18px + env(safe-area-inset-top));display:flex;align-items:center;gap:14px">
     <button id="close" aria-label="বন্ধ করো" style="width:40px;height:40px;border:0;border-radius:12px;background:#fff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -318,7 +336,7 @@ function isFlash(){return (D.m||(dk==="pc"?"flash":"type"))==="flash"}
 function setDeck(k){dk=k;W=DECKS[k].W;N=W.length;D=DECKS[k].D}
 function saveDeck(k){try{localStorage.setItem(DECKS[k].key,JSON.stringify(DECKS[k].D))}catch(e){}}
 var inSess=false;
-function save(){if(inSess)D.sess={Q:Q,qi:qi,ft:firstTry,wl:wrongList,rt:isRetry};saveDeck(dk)}
+function save(){if(inSess)D.sess={Q:Q,qi:qi,ft:firstTry,wl:wrongList,rt:isRetry,t:Date.now()};saveDeck(dk);notifRefresh()}
 setDeck("sp");
 function $(id){return document.getElementById(id)}
 function ic(n){var P='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">',M={
@@ -337,16 +355,17 @@ function ic(n){var P='<svg width="20" height="20" viewBox="0 0 24 24" fill="none
  back:'<path d="M15 5l-7 7 7 7"/>',
 alpha:'<text x="12" y="18.5" text-anchor="middle" font-size="20" font-weight="700" fill="currentColor" stroke="none" font-family="NotoBn">অ</text>',
 nib:'<path d="M12 3l5 6-2.5 9h-5L7 9z"/><path d="M12 12v6"/><circle cx="12" cy="10.5" r="1.2"/><path d="M8 21h8"/>',
-bank:'<path d="M3 9l9-5 9 5z"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>'
+bank:'<path d="M3 9l9-5 9 5z"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',
+target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/>'
 };return P+(M[n]||'')+'</svg>'}
 function toast(msg){var t=$("toast");if(!t){t=document.createElement("div");t.id="toast";document.body.appendChild(t)}t.textContent=msg;t.classList.add("on");clearTimeout(t._tm);t._tm=setTimeout(function(){t.classList.remove("on")},1900)}
-function show(id){if(id!=="quiz")inSess=false;volMode(false);["home","topic","settings","quiz","done"].forEach(function(x){$(x).classList.toggle("on",x===id)});cur=id}
+function show(id){if(id!=="quiz")inSess=false;volMode(false);["home","topic","settings","target","quiz","done"].forEach(function(x){$(x).classList.toggle("on",x===id)});cur=id}
 var cur="home";
 function day(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
 function wrongCount(k){var d=DECKS[k],c=0;for(var i=0;i<d.W.length;i++){var s=d.D.s[i];if(s&&s.b===0)c++}return c}
 
 var META={sp:{t:"শুদ্ধ বানান লেখো",s:"ভুল বানান দেখে শুদ্ধ বানান লেখো",c:"#0F766E",i:"alpha"},pr:{t:"পরিভাষা শেখো",s:"ইংরেজি শব্দ দেখে বাংলা পরিভাষা লেখো",c:"#1E3A5F",i:"nib"},pc:{t:"শব্দের উচ্চারণ",s:"শব্দ দেখে উচ্চারণ ভাবো, তারপর মিলিয়ে নাও",c:"#B4472B",i:"bank"}};
-var QUOTES=["ভালোভাবে প্রস্তুতি নাও, সাফল্য তোমার হবেই!","প্রতিদিনের একটু চেষ্টাই পরীক্ষার দিনে কাজে লাগে।","আজকের ১০ মিনিট অনুশীলন কালকের ভুল কমাবে।","যে শব্দ আজ শিখলে, সেটা আর কখনো ভুলবে না।","ধারাবাহিকতাই সবচেয়ে বড় প্রস্তুতি।"];
+var QUOTES=["ভালোভাবে প্রস্তুতি নাও, সাফল্য তোমার হবেই!","প্রতিদিনের একটু চেষ্টাই পরীক্ষার দিনে কাজে লাগে।","আজকের ১০ মিনিট অনুশীলন কালকের ভুল কমাবে।","ভুল থেকেই শেখা হয়, ভয় না পেয়ে চেষ্টা করো।","ধারাবাহিকতাই সবচেয়ে বড় প্রস্তুতি।","একটু একটু করেই বড় প্রস্তুতি হয়।"];
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 function remaining(k){var d=DECKS[k],cy=d.D.cy||1,r=0;for(var i=0;i<d.W.length;i++){var s=d.D.s[i];if(!s||s.c!==cy||s.b===0)r++}return r||d.W.length}
 function homeList(){
@@ -402,10 +421,10 @@ function srch(){
 }
 $("srch").oninput=srch;
 function home(){
-  homeList();
+  homeList();notifRefresh();latestBanner();
   var t=new Date(),y=new Date(Date.now()-864e5),st=DECKS.sp.D.st,n=st.n;
   if(st.last!==day(t)&&st.last!==day(y))n=0;
-  $("streak").textContent=bn(n)+" দিন ধারাবাহিক";
+  $("streak").textContent="Day "+bn(n+1);
   $("quoteTxt").textContent=QUOTES[t.getDate()%QUOTES.length];
   show("home");
 }
@@ -420,18 +439,72 @@ $("topicbody").onclick=function(e){
   else if(a==="n"){D.n=clamp((D.n||10)+v,1,60);save();renderTopic(k)}
   else if(a==="d"){var rem=remaining(k),T=clamp(Math.ceil(rem/(D.n||10))+v,1,rem);D.n=clamp(Math.ceil(rem/T),1,60);save();renderTopic(k)}
 };
-$("tabhome").onclick=home;$("tabhome2").onclick=home;$("setback").onclick=home;
-$("tabset").onclick=openSettings;$("tabset2").onclick=openSettings;
+$("tabhome").onclick=home;$("tabhome2").onclick=home;$("tabhome3").onclick=home;$("setback").onclick=home;
+$("tabset").onclick=openSettings;$("tabset2").onclick=openSettings;$("tabset3").onclick=openSettings;
+$("tabtarget").onclick=openTarget;$("tabtarget2").onclick=openTarget;$("tabtarget3").onclick=openTarget;
 var THEMES=[["system","সিস্টেম","sun"],["light","লাইট","sun"],["dark","ডার্ক","moon"],["amoled","AMOLED","gem"]];
 function applyTheme(){var t="system";try{t=localStorage.getItem("theme")||"system"}catch(e){}
   if(t==="system")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",t);
   return t;
 }
-var LOGO_SVG='<svg width="60" height="60" viewBox="0 0 64 64"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#0F766E"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDE68A"/><stop offset="1" stop-color="#F59E0B"/></linearGradient></defs><path d="M32 18c-5-4-14-5-24-3v33c10-2 19-1 24 3z" fill="url(#lgA)"/><path d="M32 18c5-4 14-5 24-3v33c-10-2-19-1-24 3z" fill="url(#lgB)"/><path d="M32 18v33" stroke="#0B4A44" stroke-width="2.6" stroke-linecap="round"/><path d="M8 51c10-2 19-1 24 3 5-4 14-5 24-3" fill="none" stroke="#0B4A44" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/></svg>',ART_SVG='<svg viewBox="0 0 120 104" width="118"><ellipse cx="60" cy="96" rx="50" ry="6" fill="#0F766E" opacity=".2"/><rect x="12" y="68" width="96" height="25" rx="7" fill="#F59E0B"/><rect x="12" y="68" width="96" height="9" rx="5" fill="#FCD34D"/><rect x="20" y="44" width="82" height="25" rx="7" fill="#0F766E"/><rect x="20" y="44" width="82" height="9" rx="5" fill="#2DD4BF"/><rect x="29" y="22" width="68" height="23" rx="7" fill="#134E4A"/><rect x="29" y="22" width="68" height="8" rx="4" fill="#2F8F86"/><path d="M68 22C75 8 90 2 106 4c-2 15-13 23-28 23z" fill="#5EEAD4"/><path d="M72 22C82 15 92 10 103 6" stroke="#0F766E" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M16 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FBBF24"/></svg>',FOOT_SVG='<svg width="170" height="104" viewBox="0 0 170 104"><ellipse cx="85" cy="97" rx="60" ry="6" fill="#0F766E" opacity=".16"/><path d="M14 40v44c24-6 50-5 71 5 21-10 47-11 71-5V40z" fill="#115E59"/><path d="M85 34C66 24 40 24 20 32v50c22-7 46-6 65 4z" fill="#fff" stroke="#0F766E" stroke-width="2.5" stroke-linejoin="round"/><path d="M85 34c19-10 45-10 65-2v50c-22-7-46-6-65 4z" fill="#F3FBF8" stroke="#0F766E" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 46c14-3 30-2 44 3M32 58c14-3 30-2 44 3M32 70c10-2 22-2 32 1M94 49c14-5 30-6 44-3M94 61c14-5 30-6 44-3" stroke="#B7D8CF" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M8 66c-4-14 4-26 16-28-1 14-6 24-16 28z" fill="#6EE7B7"/><path d="M162 62c4-14-4-26-16-28 1 14 6 24 16 28z" fill="#34D399"/><path d="M85 8l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#FBBF24"/><path d="M130 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FCD34D"/></svg>';$("logoico").innerHTML=LOGO_SVG;$("bannerart").innerHTML=ART_SVG;$("setback").innerHTML=ic("back");$("setgear").innerHTML=ic("gear");$("close").style.background="";$("bellbtn").innerHTML=ic("bell");
-$("bellbtn").onclick=function(){toast("শীঘ্রই নোটিফিকেশন আসছে")};
+var LOGO_SVG='<svg width="60" height="60" viewBox="0 0 64 64"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#0F766E"/></linearGradient><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDE68A"/><stop offset="1" stop-color="#F59E0B"/></linearGradient></defs><path d="M32 18c-5-4-14-5-24-3v33c10-2 19-1 24 3z" fill="url(#lgA)"/><path d="M32 18c5-4 14-5 24-3v33c-10-2-19-1-24 3z" fill="url(#lgB)"/><path d="M32 18v33" stroke="#0B4A44" stroke-width="2.6" stroke-linecap="round"/><path d="M8 51c10-2 19-1 24 3 5-4 14-5 24-3" fill="none" stroke="#0B4A44" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/></svg>',ART_SVG='<svg viewBox="0 0 120 104" width="118"><ellipse cx="60" cy="96" rx="50" ry="6" fill="#0F766E" opacity=".2"/><rect x="12" y="68" width="96" height="25" rx="7" fill="#F59E0B"/><rect x="12" y="68" width="96" height="9" rx="5" fill="#FCD34D"/><rect x="20" y="44" width="82" height="25" rx="7" fill="#0F766E"/><rect x="20" y="44" width="82" height="9" rx="5" fill="#2DD4BF"/><rect x="29" y="22" width="68" height="23" rx="7" fill="#134E4A"/><rect x="29" y="22" width="68" height="8" rx="4" fill="#2F8F86"/><path d="M68 22C75 8 90 2 106 4c-2 15-13 23-28 23z" fill="#5EEAD4"/><path d="M72 22C82 15 92 10 103 6" stroke="#0F766E" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M16 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FBBF24"/></svg>',FOOT_SVG='<svg width="170" height="104" viewBox="0 0 170 104"><ellipse cx="85" cy="97" rx="60" ry="6" fill="#0F766E" opacity=".16"/><path d="M14 40v44c24-6 50-5 71 5 21-10 47-11 71-5V40z" fill="#115E59"/><path d="M85 34C66 24 40 24 20 32v50c22-7 46-6 65 4z" fill="#fff" stroke="#0F766E" stroke-width="2.5" stroke-linejoin="round"/><path d="M85 34c19-10 45-10 65-2v50c-22-7-46-6-65 4z" fill="#F3FBF8" stroke="#0F766E" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 46c14-3 30-2 44 3M32 58c14-3 30-2 44 3M32 70c10-2 22-2 32 1M94 49c14-5 30-6 44-3M94 61c14-5 30-6 44-3" stroke="#B7D8CF" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M8 66c-4-14 4-26 16-28-1 14-6 24-16 28z" fill="#6EE7B7"/><path d="M162 62c4-14-4-26-16-28 1 14 6 24 16 28z" fill="#34D399"/><path d="M85 8l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#FBBF24"/><path d="M130 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FCD34D"/></svg>';$("logoico").innerHTML=LOGO_SVG;$("bannerart").innerHTML=ART_SVG;$("setback").innerHTML=ic("back");$("setgear").innerHTML=ic("gear");$("close").style.background="";$("bellbtn").innerHTML=ic("bell")+'<span id="nbadge"></span>';
+function pending(){
+  var out=[];
+  ["sp","pr","pc"].forEach(function(k){var d=DECKS[k].D,s=d.sess;if(s&&s.Q&&s.qi<s.Q.length)out.push({k:k,t:s.t||0,qi:s.qi,n:s.Q.length})});
+  out.sort(function(a,b){return b.t-a.t});return out
+}
+function notifRefresh(){
+  var p=pending(),b=$("nbadge");
+  if(p.length){b.textContent=bn(p.length);b.classList.add("on")}else{b.classList.remove("on")}
+  return p
+}
+function latestBanner(){
+  var p=pending(),cb=$("contbtn");
+  if(!p.length){cb.style.display="none";return}
+  var x=p[0];
+  cb.style.display="flex";
+  cb.innerHTML='<span class="rowico">▶ চালিয়ে যাও: '+META[x.k].t+'</span><span style="font-size:13px;color:var(--mut)">'+bn(x.qi+1)+' / '+bn(x.n)+'</span>';
+  cb.onclick=function(){startSession(x.k,false)}
+}
+$("bellbtn").onclick=function(){
+  var p=notifRefresh();
+  $("notiflist").innerHTML=p.length?p.map(function(x,i){
+    return '<button class="row-btn" data-k="'+x.k+'"><span class="rowico">'+(i===0?"":"আরও: ")+META[x.k].t+'</span><span style="font-size:13px;color:var(--mut)">'+bn(x.qi+1)+' / '+bn(x.n)+'</span></button>'
+  }).join(""):'<div style="color:var(--mut);padding:10px 2px">এখন কোনো অনুশীলন চলমান নেই</div>';
+  $("notif").classList.add("on")
+};
+$("notifclose").onclick=function(){$("notif").classList.remove("on")};
+$("notiflist").onclick=function(e){var b=e.target.closest("button[data-k]");if(!b)return;$("notif").classList.remove("on");startSession(b.dataset.k,false)};
 $("tabhome").innerHTML=ic("home")+"<span>হোম</span>";$("tabset").innerHTML=ic("gear")+"<span>সেটিংস</span>";
 $("tabhome2").innerHTML=ic("home")+"<span>হোম</span>";$("tabset2").innerHTML=ic("gear")+"<span>সেটিংস</span>";
+["","2","3"].forEach(function(sfx){$("tabtarget"+sfx).innerHTML=ic("target")+"<span>টার্গেট</span>"});
+$("tabhome3").innerHTML=ic("home")+"<span>হোম</span>";$("tabset3").innerHTML=ic("gear")+"<span>সেটিংস</span>";
 $("shareico").innerHTML=ic("share");$("mailico").innerHTML=ic("mail");$("footico").innerHTML=FOOT_SVG;
+function fmtDate(ms){var d=new Date(ms);return bn(d.getDate())+" "+["জানু","ফেব","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্ট","অক্টো","নভে","ডিসে"][d.getMonth()]}
+function openTarget(){
+  setDeck(dk||"sp");
+  $("targetlist").innerHTML=["sp","pr","pc"].map(function(k){
+    var d=DECKS[k],m=META[k],rem=remaining(k),tg=d.D.tg;
+    var info="";
+    if(tg&&tg.days>0){
+      var left=Math.max(0,Math.ceil((tg.due-Date.now())/864e5));
+      var perday=Math.max(1,Math.ceil(rem/Math.max(1,left||1)));
+      info=left>0?('<div style="font-size:13px;color:var(--mut);margin-top:6px">'+fmtDate(tg.due)+'-এর মধ্যে শেষ করতে প্রতিদিন প্রায় '+bn(perday)+'টা শব্দ লাগবে</div>')
+                 :'<div style="font-size:13px;color:var(--bad);margin-top:6px">টার্গেটের দিন শেষ, নতুন টার্গেট ঠিক করো</div>';
+    }
+    return '<div class="card" style="padding:16px 18px">'
+     +'<div style="display:flex;align-items:center;gap:12px;margin-bottom:10px"><div class="sqico" style="width:42px;height:42px;background:'+m.c+'">'+ic(m.i)+'</div><div style="flex:1"><div style="font-weight:700">'+m.t+'</div><div style="font-size:13px;color:var(--mut)">বাকি '+bn(rem)+'টা শব্দ</div></div></div>'
+     +'<div style="display:flex;gap:8px;align-items:center"><input type="number" min="1" placeholder="দিন সংখ্যা" data-k="'+k+'" class="tgin" value="'+(tg&&tg.days||"")+'" style="flex:1;height:44px;border:2px solid var(--line);border-radius:12px;padding:0 12px;font-size:15px;background:var(--bg);color:var(--ink)"><button class="btn" data-k="'+k+'" data-a="tgset" style="width:auto;padding:0 16px;height:44px;font-size:14px">ঠিক করো</button></div>'
+     +info+'</div>';
+  }).join("");
+  show("target");
+}
+$("targetlist").onclick=function(e){
+  var b=e.target.closest("button[data-a=tgset]");if(!b)return;
+  var k=b.dataset.k,inp=$("targetlist").querySelector('.tgin[data-k="'+k+'"]'),days=parseInt(inp.value,10);
+  if(!days||days<1){toast("কত দিনে শেষ করবে লেখো");return}
+  DECKS[k].D.tg={days:days,due:Date.now()+days*864e5};saveDeck(k);openTarget();
+};
 function openSettings(){
   var cur=applyTheme();
   $("themerow").innerHTML=THEMES.map(function(x){return '<button class="thm2'+(x[0]===cur?' on':'')+'" data-t="'+x[0]+'">'+ic(x[2])+'<span>'+x[1]+'</span></button>'}).join("");
@@ -519,7 +592,7 @@ function render(){
     $("qlabel").textContent=(isRetry?"আবার চেষ্টা: ":"")+"এই শব্দের বাংলা পরিভাষা লেখো";
     $("alabel").textContent="বাংলা পরিভাষা লেখো";
     we.className="";we.style.cssText="font-size:36px;font-weight:700;color:var(--ink);line-height:1.35;word-break:break-word;font-family:Georgia,'Times New Roman',serif";
-    $("chips").innerHTML="";
+    $("chips").innerHTML=(w.b||[]).map(function(b){return '<span class="chip">'+b+'</span>'}).join("");
   }else{
     $("qlabel").textContent=(isRetry?"আবার চেষ্টা: ":"")+"ভুল বানানটি শুদ্ধ করে লেখো";
     $("alabel").textContent="শুদ্ধ বানান লেখো";
@@ -603,7 +676,7 @@ function finish(){
   rb.style.display=r?"block":"none";
   var st=DECKS.sp.D.st,t=new Date(),y=new Date(Date.now()-864e5);
   if(st.last!==day(t)){st.n=(st.last===day(y))?st.n+1:1;st.last=day(t)}
-  D.tot=(D.tot||0)+1;saveDeck("sp");saveDeck(dk);
+  D.tot=(D.tot||0)+1;saveDeck("sp");saveDeck(dk);notifRefresh();
   show("done");
 }
 
@@ -829,7 +902,8 @@ $("tohome").onclick=home;
 $("close").onclick=home;
 $("hint").onclick=hint;
 $("check").onclick=check;
-window.appBack=function(){if($("about").classList.contains("on")){$("about").classList.remove("on");return true}
+window.appBack=function(){if($("notif").classList.contains("on")){$("notif").classList.remove("on");return true}
+  if($("about").classList.contains("on")){$("about").classList.remove("on");return true}
   if($("help").classList.contains("on")){$("help").classList.remove("on");return true}if(cur!=="home"){home();return true}return false};
 home();
 })();
